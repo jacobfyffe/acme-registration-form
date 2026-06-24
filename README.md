@@ -48,6 +48,12 @@ Then open http://localhost:8000/index.html in your browser.
 Submitting the form writes records to `customers.csv` in the project folder.
 That file is intentionally excluded from version control (see below).
 
+> **Note:** This project has a PHP backend, so it requires a PHP server to run
+> end to end. It is intended to be run locally (with the command above) or
+> deployed to PHP-capable hosting. It is presented here as source code with
+> screenshots rather than a static live demo, since the server-side processing
+> cannot run on a static host.
+
 ## Security note on data storage
 
 For simplicity this project writes submissions to `customers.csv` in the
