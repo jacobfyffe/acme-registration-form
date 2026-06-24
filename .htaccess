@@ -1,0 +1,7 @@
+# Block direct web access to the stored customer data.
+# In a real deployment this file should live OUTSIDE the web root entirely;
+# this rule is a defense-in-depth fallback for shared hosting where that
+# is not possible.
+<Files "customers.csv">
+    Require all denied
+</Files>

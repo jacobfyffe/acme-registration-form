@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ACME, Inc. | Customer Registration</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="page-header">
+    <div class="logo">ACME</div>
+    <h1>Customer Registration</h1>
+    <p>Complete the form below. Fields marked <span class="req-note">*</span> are required.</p>
+  </header>
+
+  <form class="card" action="process_form.php" method="POST" novalidate>
+    <div class="section-label">
+      <span class="num">1</span> Personal Information
+    </div>
+    <div class="section-body">
+
+      <!-- 1. First Name -->
+      <div class="field">
+        <label for="first_name">First Name <span class="req">*</span></label>
+        <input type="text" id="first_name" name="first_name"
+               placeholder="Jane" required maxlength="60" />
+      </div>
+
+      <!-- 2. Last Name -->
+      <div class="field">
+        <label for="last_name">Last Name <span class="req">*</span></label>
+        <input type="text" id="last_name" name="last_name"
+               placeholder="Smith" required maxlength="60" />
+      </div>
+
+      <!-- 3. Date of Birth -->
+      <div class="field">
+        <label for="dob">Date of Birth <span class="req">*</span></label>
+        <input type="date" id="dob" name="dob" required />
+      </div>
+
+      <!-- 4. Gender (radio buttons) -->
+      <div class="field">
+        <label>Gender <span class="req">*</span></label>
+        <div class="radio-group">
+          <label><input type="radio" name="gender" value="Male"            required /> Male</label>
+          <label><input type="radio" name="gender" value="Female"                   /> Female</label>
+          <label><input type="radio" name="gender" value="Non-binary"               /> Non-binary</label>
+          <label><input type="radio" name="gender" value="Prefer not to say"        /> Prefer not to say</label>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider" />
+
+    <div class="section-label">
+      <span class="num">2</span> Contact Details
+    </div>
+    <div class="section-body">
+
+      <!-- 5. Email -->
+      <div class="field">
+        <label for="email">Email Address <span class="req">*</span></label>
+        <input type="email" id="email" name="email"
+               placeholder="jane@example.com" required maxlength="120" />
+      </div>
+
+      <!-- 6. Phone -->
+      <div class="field">
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" name="phone"
+               placeholder="(555) 000-0000" maxlength="20" />
+      </div>
+
+      <!-- 7. Street Address -->
+      <div class="field span2">
+        <label for="address">Street Address <span class="req">*</span></label>
+        <input type="text" id="address" name="address"
+               placeholder="123 Main Street, Apt 4B" required maxlength="160" />
+      </div>
+
+      <!-- 8. City -->
+      <div class="field">
+        <label for="city">City <span class="req">*</span></label>
+        <input type="text" id="city" name="city"
+               placeholder="Springfield" required maxlength="80" />
+      </div>
+
+      <!-- 9. State / Province -->
+      <div class="field">
+        <label for="state">State / Province</label>
+        <input type="text" id="state" name="state"
+               placeholder="IL" maxlength="60" />
+      </div>
+    </div>
+
+    <hr class="divider" />
+
+    <div class="section-label">
+      <span class="num">3</span> Account &amp; Preferences
+    </div>
+    <div class="section-body">
+
+      <!-- 10. Annual Income (numeric) -->
+      <div class="field">
+        <label for="annual_income">Annual Income (USD)</label>
+        <input type="number" id="annual_income" name="annual_income"
+               placeholder="50000" min="0" max="9999999" step="1" />
+      </div>
+
+      <!-- 11. Preferred Contact Method (radio buttons) -->
+      <div class="field">
+        <label>Preferred Contact Method <span class="req">*</span></label>
+        <div class="radio-group">
+          <label><input type="radio" name="contact_pref" value="Email" required /> Email</label>
+          <label><input type="radio" name="contact_pref" value="Phone"          /> Phone</label>
+          <label><input type="radio" name="contact_pref" value="Mail"           /> Mail</label>
+        </div>
+      </div>
+
+      <!-- 12. Product Interests (checkboxes) -->
+      <div class="field span2">
+        <label>Product Interests (select all that apply)</label>
+        <div class="checkbox-group">
+          <label><input type="checkbox" name="interests[]" value="Hardware"      /> Hardware</label>
+          <label><input type="checkbox" name="interests[]" value="Software"      /> Software</label>
+          <label><input type="checkbox" name="interests[]" value="Consulting"    /> Consulting</label>
+          <label><input type="checkbox" name="interests[]" value="Support Plans" /> Support Plans</label>
+          <label><input type="checkbox" name="interests[]" value="Training"      /> Training</label>
+        </div>
+      </div>
+
+      <!-- 13. Satisfaction Rating (range slider - numeric 1-10) -->
+      <div class="field span2">
+        <label for="satisfaction">
+          Overall Satisfaction with ACME Products <br>
+          <span class="label-hint">(RATE 1-10)</span>
+        </label>
+        <div class="range-wrap">
+          <span class="range-edge">1</span>
+          <input type="range" id="satisfaction" name="satisfaction"
+                 min="1" max="10" value="5" />
+          <span class="range-edge">10</span>
+          <span class="range-val" id="satVal">5</span>
+        </div>
+      </div>
+
+      <!-- 14. Additional Notes -->
+      <div class="field span2">
+        <label for="notes">Additional Notes</label>
+        <textarea id="notes" name="notes"
+                  placeholder="Any other information you'd like to share…"
+                  maxlength="1000"></textarea>
+      </div>
+    </div>
+    <!-- Footer / Submit -->
+    <div class="form-footer">
+      <p>Your data is handled in accordance with ACME's privacy policy.</p>
+      <button type="submit">Submit Registration →</button>
+    </div>
+
+  </form>
+
+  <br>
+  <footer>
+      <p>&copy; 2026 Jacob Fyffe.</p>
+  </footer>
+
+  <script src="form.js"></script>
+
+</body>
+</html>

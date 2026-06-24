@@ -1,0 +1,7 @@
+# Never commit collected customer data
+customers.csv
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.swp
